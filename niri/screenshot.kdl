@@ -1,0 +1,43 @@
+// What screenshot and screenshot-popup need from niri.
+// Copy each part into your own ~/.config/niri/config.kdl; the binds go inside
+// your existing `binds { }` block. The paths assume both scripts are in
+// ~/.local/bin.
+
+// Optional. Both scripts watch ~/Pictures/Screenshots, which is also niri's
+// default folder, so you only need this line to change the file name.
+// If you point it at another folder, change WATCH_DIR in screenshot-popup and
+// the folder in screenshot too.
+screenshot-path "~/Pictures/Screenshots/%Y-%m-%d_%H.%M.%S.png"
+
+// Without this, GTK draws its own title bar (with minimize, maximize and close
+// buttons) on top of the thumbnail. It applies to every app, so skip it if you
+// already decided otherwise.
+prefer-no-csd
+
+// Start the thumbnail daemon with niri.
+spawn-at-startup "~/.local/bin/screenshot-popup"
+
+// The thumbnail: floating, never takes the focus, bottom-right corner.
+// GTK uses the application id as the Wayland app-id.
+window-rule {
+    match app-id=r#"^dev\.local\.ScreenshotPopup$"#
+    open-floating true
+    open-focused false
+    default-floating-position x=16 y=16 relative-to="bottom-right"
+    border { off; }
+    shadow { on; }
+}
+
+binds {
+    // niri's own screenshot actions. They save to the same folder, so the
+    // thumbnail shows up for them as well.
+    Print { screenshot; }
+    Ctrl+Print { screenshot-screen; }
+    Alt+Print { screenshot-window; }
+
+    // The screenshot script: the same captures, plus OCR.
+    Mod+Shift+S hotkey-overlay-title="Screenshot selection" { spawn "~/.local/bin/screenshot" "select"; }
+    Mod+Ctrl+S hotkey-overlay-title="Screenshot screen" { spawn "~/.local/bin/screenshot" "full"; }
+    Mod+Ctrl+Shift+S hotkey-overlay-title="Screenshot window" { spawn "~/.local/bin/screenshot" "window"; }
+    Mod+Shift+O hotkey-overlay-title="OCR selection" { spawn "~/.local/bin/screenshot" "ocr"; }
+}
