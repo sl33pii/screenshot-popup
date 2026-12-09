@@ -93,8 +93,7 @@ change it in both.
 - OCR is English only.
 - One thumbnail at a time. A second screenshot replaces the first.
 
-The pictures here come from `demo/capture.sh`, which runs a throwaway niri with no screen, so
-they aren't my desktop.
+The pictures here were taken in a throwaway niri with no screen, so they aren't my desktop.
 
 ## Licence
 
